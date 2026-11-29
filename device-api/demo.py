@@ -13,12 +13,17 @@ is always at 192.168.100.1.
 """
 STARLINK_DISH_GRPC_ADDR = "192.168.100.1:9200"
 
+DIAGNOSTICS_TIMEOUT_SECONDS = 5.0
+
 """
 Send the GetDiagnostics request to the given address.
 """
 def get_diagnostics(addr: str) -> device_pb2.Response:
     with grpc.insecure_channel(addr) as channel:
-        return device_pb2_grpc.DeviceStub(channel).Handle(device_pb2.Request(get_diagnostics=device_pb2.GetDiagnosticsRequest()))
+        return device_pb2_grpc.DeviceStub(channel).Handle(
+            device_pb2.Request(get_diagnostics=device_pb2.GetDiagnosticsRequest()),
+            timeout=DIAGNOSTICS_TIMEOUT_SECONDS,
+        )
 
 print("Sending request to router...")
 try:
