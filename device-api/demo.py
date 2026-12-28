@@ -20,18 +20,20 @@ def get_diagnostics(addr: str) -> device_pb2.Response:
     with grpc.insecure_channel(addr) as channel:
         return device_pb2_grpc.DeviceStub(channel).Handle(device_pb2.Request(get_diagnostics=device_pb2.GetDiagnosticsRequest()))
 
-print("Sending request to router...")
-try:
-    response = get_diagnostics(STARLINK_ROUTER_GRPC_ADDR)
-except grpc.RpcError as e:
-    print(e.code())
-else:
-    print(response)
 
-print("Sending request to dish...")
-try:
-    response = get_diagnostics(STARLINK_DISH_GRPC_ADDR)
-except grpc.RpcError as e:
-    print(e.code())
-else:
-    print(response)
+if __name__ == "__main__":
+    print("Sending request to router...")
+    try:
+        response = get_diagnostics(STARLINK_ROUTER_GRPC_ADDR)
+    except grpc.RpcError as e:
+        print(e.code())
+    else:
+        print(response)
+
+    print("Sending request to dish...")
+    try:
+        response = get_diagnostics(STARLINK_DISH_GRPC_ADDR)
+    except grpc.RpcError as e:
+        print(e.code())
+    else:
+        print(response)
