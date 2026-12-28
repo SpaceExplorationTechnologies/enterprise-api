@@ -1,3 +1,6 @@
 grpcio==1.60.0
 grpcio-tools==1.60.0
 protobuf==4.24.4
+
+# grpcio-tools 1.60.0 imports pkg_resources when running protoc.
+setuptools==81.0.0
